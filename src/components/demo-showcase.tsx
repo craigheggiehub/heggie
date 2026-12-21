@@ -22,7 +22,19 @@ const DEMOS = [
   { title: 'Helios Blocks', slug: 'helios-blocks' },
 ];
 
-function DemoCard({ project, slug }: { project: Project; slug: string }) {
+function DemoCard({
+  project,
+  slug,
+  active,
+  onActivate,
+  onRelease,
+}: {
+  project: Project;
+  slug: string;
+  active: boolean;
+  onActivate: () => void;
+  onRelease: () => void;
+}) {
   const shots = project.shots?.length ? project.shots : project.imageUrl ? [project.imageUrl] : [];
   const videoSrc = `/demos/${slug}.mp4`;
   const poster = `/demos/${slug}.jpg`;
@@ -34,8 +46,14 @@ function DemoCard({ project, slug }: { project: Project; slug: string }) {
   const [videoFailed, setVideoFailed] = useState(false);
   const cardRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  // A clip plays only while the pointer is on the card or after a press of Play.
-  const wantPlay = !reduceMotion && visible && (hovered ? userChoice !== 'pause' : userChoice === 'play');
+  // One clip plays at a time, and only on hover or after a press of Play.
+  const wantPlay =
+    active && !reduceMotion && visible && (hovered ? userChoice !== 'pause' : userChoice === 'play');
+
+  // When another clip starts, drop any pinned Play on this card.
+  useEffect(() => {
+    if (!active && userChoice === 'play') setUserChoice(null);
+  }, [active, userChoice]);
 
   const ProjectIcon = project.icon || iconByName(project.iconName);
   const kind = project.kind || (project.type === 'tool' ? 'Tool' : 'Project');
@@ -86,10 +104,14 @@ function DemoCard({ project, slug }: { project: Project; slug: string }) {
     <article
       ref={cardRef}
       className="group flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg md:w-[calc(50%_-_0.625rem)] lg:w-[calc(33.333%_-_0.8333rem)] xl:w-[calc(25%_-_0.9375rem)]"
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={() => {
+        setHovered(true);
+        if (userChoice !== 'pause') onActivate();
+      }}
       onMouseLeave={() => {
         setHovered(false);
         if (userChoice === 'pause') setUserChoice(null);
+        if (userChoice !== 'play') onRelease();
       }}
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b bg-muted">
@@ -158,7 +180,17 @@ function DemoCard({ project, slug }: { project: Project; slug: string }) {
         {!videoFailed ? (
           <button
             type="button"
-            onClick={() => setUserChoice(wantPlay ? 'pause' : 'play')}
+            onClick={() => {
+              const video = videoRef.current;
+              const isPlaying = video ? !video.paused : wantPlay;
+              if (isPlaying) {
+                setUserChoice('pause');
+                if (!hovered) onRelease();
+              } else {
+                setUserChoice('play');
+                onActivate();
+              }
+            }}
             aria-label={wantPlay ? `Pause ${project.title} clip` : `Play ${project.title} clip`}
             className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-background/90 text-foreground shadow ring-1 ring-border transition-colors hover:bg-accent hover:text-accent-foreground"
           >
@@ -212,6 +244,7 @@ function DemoCard({ project, slug }: { project: Project; slug: string }) {
 
 // Games in short silent clips of real play.
 export function DemoShowcase({ projects }: { projects: Project[] }) {
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const demos = DEMOS.map(({ title, slug }) => {
     const project = projects.find((item) => item.title === title);
     return project ? { project, slug } : null;
@@ -232,7 +265,14 @@ export function DemoShowcase({ projects }: { projects: Project[] }) {
 
         <div className="mt-8 flex flex-wrap justify-center gap-5">
           {demos.map(({ project, slug }) => (
-            <DemoCard key={project.title} project={project} slug={slug} />
+            <DemoCard
+              key={project.title}
+              project={project}
+              slug={slug}
+              active={activeSlug === slug}
+              onActivate={() => setActiveSlug(slug)}
+              onRelease={() => setActiveSlug((current) => (current === slug ? null : current))}
+            />
           ))}
         </div>
       </div>
