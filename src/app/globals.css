@@ -1,0 +1,361 @@
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme variables. Kept outside @layer so Tailwind never removes a theme. */
+/* Dark is the default theme, even before the theme script runs. */
+:root,
+  .dark {
+    color-scheme: dark;
+    --background: 0 0% 7%; /* #121212 */
+    --foreground: 0 0% 98%; /* #FAFAFA */
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 19 100% 45%; /* #E65100 - Burnt Orange */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 39 100% 50%; /* #FFA500 - Electric Orange */
+    --accent-foreground: 0 0% 7%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 39 100% 50%;
+    --chart-1: 19 100% 45%;
+    --chart-2: 39 100% 50%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 0 0% 98%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 39 100% 50%;
+    --sidebar-accent-foreground: 0 0% 7%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 39 100% 50%;
+  }
+
+  .light {
+    color-scheme: light;
+    --background: 0 0% 98%; /* #FAFAFA */
+    --foreground: 0 0% 7%; /* #121212 */
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 98%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 0 0% 7%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 26 100% 50%; /* #FF6B00 */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 39 100% 50%;
+    --accent-foreground: 0 0% 7%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 39 100% 50%;
+    --chart-1: 26 100% 50%;
+    --chart-2: 39 100% 50%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 7%;
+    --sidebar-primary: 0 0% 7%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 39 100% 50%;
+    --sidebar-accent-foreground: 0 0% 7%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 39 100% 50%;
+  }
+
+  .high-contrast {
+    color-scheme: dark;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 55 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 93%;
+    --accent: 55 100% 50%; /* #FFFF00 */
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 100% 62%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+    --ring: 55 100% 50%;
+    --chart-1: 55 100% 50%;
+    --chart-2: 190 100% 60%;
+    --chart-3: 0 0% 100%;
+    --chart-4: 150 100% 55%;
+    --chart-5: 30 100% 55%;
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 55 100% 50%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 100%;
+    --sidebar-ring: 55 100% 50%;
+  }
+
+  .ocean {
+    color-scheme: dark;
+    --background: 214 55% 8%;
+    --foreground: 200 50% 96%;
+    --card: 214 48% 11%;
+    --card-foreground: 200 50% 96%;
+    --popover: 214 48% 11%;
+    --popover-foreground: 200 50% 96%;
+    --primary: 190 95% 72%;
+    --primary-foreground: 214 55% 8%;
+    --secondary: 205 90% 48%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 214 35% 17%;
+    --muted-foreground: 200 30% 78%;
+    --accent: 188 95% 58%;
+    --accent-foreground: 214 55% 8%;
+    --destructive: 0 75% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 26%;
+    --input: 214 32% 26%;
+    --ring: 188 95% 58%;
+    --chart-1: 188 95% 58%;
+    --chart-2: 45 95% 60%;
+    --chart-3: 152 65% 55%;
+    --chart-4: 265 80% 72%;
+    --chart-5: 330 85% 68%;
+    --sidebar-background: 214 55% 8%;
+    --sidebar-foreground: 200 50% 96%;
+    --sidebar-primary: 190 95% 72%;
+    --sidebar-primary-foreground: 214 55% 8%;
+    --sidebar-accent: 188 95% 58%;
+    --sidebar-accent-foreground: 214 55% 8%;
+    --sidebar-border: 214 32% 26%;
+    --sidebar-ring: 188 95% 58%;
+  }
+
+  .forest {
+    color-scheme: dark;
+    --background: 155 35% 7%;
+    --foreground: 120 20% 95%;
+    --card: 155 30% 10%;
+    --card-foreground: 120 20% 95%;
+    --popover: 155 30% 10%;
+    --popover-foreground: 120 20% 95%;
+    --primary: 125 70% 75%;
+    --primary-foreground: 155 40% 7%;
+    --secondary: 145 65% 38%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 155 22% 15%;
+    --muted-foreground: 130 18% 76%;
+    --accent: 128 65% 55%;
+    --accent-foreground: 155 40% 7%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 155 22% 24%;
+    --input: 155 22% 24%;
+    --ring: 128 65% 55%;
+    --chart-1: 128 65% 55%;
+    --chart-2: 45 90% 60%;
+    --chart-3: 185 70% 55%;
+    --chart-4: 280 65% 70%;
+    --chart-5: 20 85% 60%;
+    --sidebar-background: 155 35% 7%;
+    --sidebar-foreground: 120 20% 95%;
+    --sidebar-primary: 125 70% 75%;
+    --sidebar-primary-foreground: 155 40% 7%;
+    --sidebar-accent: 128 65% 55%;
+    --sidebar-accent-foreground: 155 40% 7%;
+    --sidebar-border: 155 22% 24%;
+    --sidebar-ring: 128 65% 55%;
+  }
+
+  .sunset {
+    color-scheme: dark;
+    --background: 290 38% 8%;
+    --foreground: 20 40% 96%;
+    --card: 290 32% 11%;
+    --card-foreground: 20 40% 96%;
+    --popover: 290 32% 11%;
+    --popover-foreground: 20 40% 96%;
+    --primary: 330 95% 80%;
+    --primary-foreground: 290 38% 8%;
+    --secondary: 24 95% 55%;
+    --secondary-foreground: 20 40% 8%;
+    --muted: 290 24% 17%;
+    --muted-foreground: 300 20% 80%;
+    --accent: 330 92% 68%;
+    --accent-foreground: 290 40% 8%;
+    --destructive: 0 75% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 290 24% 27%;
+    --input: 290 24% 27%;
+    --ring: 330 92% 68%;
+    --chart-1: 330 92% 68%;
+    --chart-2: 24 95% 58%;
+    --chart-3: 48 95% 62%;
+    --chart-4: 190 85% 62%;
+    --chart-5: 265 85% 72%;
+    --sidebar-background: 290 38% 8%;
+    --sidebar-foreground: 20 40% 96%;
+    --sidebar-primary: 330 95% 80%;
+    --sidebar-primary-foreground: 290 38% 8%;
+    --sidebar-accent: 330 92% 68%;
+    --sidebar-accent-foreground: 290 40% 8%;
+    --sidebar-border: 290 24% 27%;
+    --sidebar-ring: 330 92% 68%;
+  }
+
+  .violet {
+    color-scheme: dark;
+    --background: 253 42% 10%;
+    --foreground: 250 35% 96%;
+    --card: 253 36% 13%;
+    --card-foreground: 250 35% 96%;
+    --popover: 253 36% 13%;
+    --popover-foreground: 250 35% 96%;
+    --primary: 258 92% 82%;
+    --primary-foreground: 253 42% 10%;
+    --secondary: 262 85% 62%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 253 26% 19%;
+    --muted-foreground: 250 25% 80%;
+    --accent: 258 92% 76%;
+    --accent-foreground: 253 45% 10%;
+    --destructive: 0 75% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 253 26% 28%;
+    --input: 253 26% 28%;
+    --ring: 258 92% 76%;
+    --chart-1: 258 92% 76%;
+    --chart-2: 190 90% 62%;
+    --chart-3: 330 90% 70%;
+    --chart-4: 152 70% 58%;
+    --chart-5: 45 95% 62%;
+    --sidebar-background: 253 42% 10%;
+    --sidebar-foreground: 250 35% 96%;
+    --sidebar-primary: 258 92% 82%;
+    --sidebar-primary-foreground: 253 42% 10%;
+    --sidebar-accent: 258 92% 76%;
+    --sidebar-accent-foreground: 253 45% 10%;
+    --sidebar-border: 253 26% 28%;
+    --sidebar-ring: 258 92% 76%;
+  }
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans; /* Use font-sans defined in tailwind.config */
+    font-family: 'Inter', var(--font-geist-sans), Arial, Helvetica, sans-serif; /* Set Inter as primary font */
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply uppercase tracking-wider font-semibold; /* Applied wider tracking */
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-12 sm:px-6 lg:px-8 lg:py-16;
+  }
+}
+
+/* Card status labels that stay readable in every theme */
+.status-live {
+  border-color: hsl(152 60% 55% / 0.45);
+  background-color: hsl(152 60% 55% / 0.12);
+  color: hsl(152 70% 68%);
+}
+.status-prototype {
+  border-color: hsl(42 90% 60% / 0.45);
+  background-color: hsl(42 90% 60% / 0.12);
+  color: hsl(42 95% 68%);
+}
+.light .status-live {
+  border-color: hsl(152 65% 35% / 0.45);
+  background-color: hsl(152 65% 35% / 0.1);
+  color: hsl(152 70% 24%);
+}
+.light .status-prototype {
+  border-color: hsl(32 85% 40% / 0.45);
+  background-color: hsl(32 85% 40% / 0.1);
+  color: hsl(28 85% 28%);
+}
+.high-contrast .status-live,
+.high-contrast .status-prototype {
+  border-color: hsl(0 0% 100%);
+  background-color: hsl(0 0% 0%);
+  color: hsl(0 0% 100%);
+}
+
+/* Strong focus rings for the high contrast theme */
+.high-contrast :is(a, button, input, [role='button'], [role='tab']):focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+.high-contrast .blueprint-room:focus-visible .room-fill,
+.high-contrast a:focus-visible .blueprint-room .room-fill {
+  stroke: #ffff00;
+  stroke-width: 4;
+}
+
+/* Office floor plan */
+.blueprint-room .room-fill {
+  fill: rgba(23, 58, 82, 0.55);
+  transition: fill 150ms ease;
+}
+
+.blueprint-room:hover .room-fill,
+a:hover .blueprint-room .room-fill,
+.blueprint-room.is-open .room-fill {
+  fill: rgba(47, 111, 152, 0.8);
+}
+
+.blueprint-room:focus-visible .room-fill,
+.blueprint-room-hit:focus-visible .room-fill,
+a:focus-visible .blueprint-room .room-fill {
+  stroke: #ffc857;
+  stroke-width: 3;
+}
+
+.blueprint-room text,
+.blueprint-room rect,
+.blueprint-room line,
+.blueprint-room path {
+  pointer-events: none;
+}
+
+.blueprint-room {
+  cursor: pointer;
+}
+
+/* The small dot that opens a room's details in the shelf */
+.blueprint-detail circle {
+  transition: fill 150ms ease;
+  cursor: pointer;
+}
+
+.blueprint-detail:hover circle,
+.blueprint-detail:focus-visible circle {
+  fill: rgba(90, 209, 255, 0.35);
+}
