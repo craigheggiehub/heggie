@@ -59,6 +59,7 @@ const WINGS: Wing[] = [
       'HegArt',
       'Zenzac',
       'Helix Space',
+      'Helios Blocks',
       'Zany Arcade Company',
       'Guardians of Arcana',
       'Abyss',
@@ -155,8 +156,8 @@ function buildRooms(): Room[] {
   // Games wing: two rows with a second corridor between them. The top row sits
   // between two short side corridors; the bottom row is split by the entrance lobby.
   const games = WINGS[1].titles;
-  const gameTop = games.slice(0, 7);
-  const gameBottom = games.slice(7);
+  const gameTop = games.slice(0, 8);
+  const gameBottom = games.slice(8);
   const gameTopW = (right - left - GAMES.sideW * 2) / gameTop.length;
   gameTop.forEach((title, i) => {
     rooms.push({

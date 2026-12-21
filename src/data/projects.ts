@@ -40,6 +40,7 @@ import {
   ShieldCheck,
   History,
   Candy,
+  Blocks,
 } from 'lucide-react';
 
 // Screenshot paths for a site, e.g. shots('zoomzac', 3) gives /shots/zoomzac/01.jpg .. 03.jpg
@@ -537,6 +538,25 @@ export const allTheProjects: Project[] = [
   },
 
   {
+    title: 'Helios Blocks',
+    description:
+      'A 3D demolition sandbox: type words into block buildings, swing a wrecking ball, plant charges and run a demolition company.',
+    tagline: 'Words become walls. Then bring them down.',
+    moreInfo:
+      'Helios Blocks is a 3D demolition sandbox that runs in the browser. Type a sentence and every letter becomes real blocks, stacked into a building. Or load a blueprint: Helios Tower, the Eiffel Tower, Big Ben, the Roman Colosseum and 127 buildings in all.\nPick a block mode to change how the building falls. In Real Materials, steel, brick, timber and glass each get their own shape, weight and glue. Then bring the building down with the wrecking ball, planted charges, rockets, grenades or missiles. There are 141 objects and props and 111 vehicles to place on the site. X-ray shows the steel frame and the weak points.\nIn Free Demolition you can load any blueprint, pick any block mode and use every tool. The Daily Challenge sets one building, one block theme and one target for each day. The Destruction Company career has 126 jobs across the County, the UK, Europe and the World: book a job, pay travel and setup, clear the site and keep the profit. The yard and HQ grow as the company ranks up. The game needs a browser with WebGL and WebAssembly.',
+    imageUrl: '/shots/helios-blocks/01.jpg',
+    imageHint: '3d demolition sandbox game',
+    tags: ['Game', '3D', 'Demolition', 'Sandbox', 'WebGL'],
+    kind: 'Game',
+    room: 'Demolition Yard',
+    year: 2026,
+    repoUrl: 'https://github.com/Hudmebac/wrechingball',
+    liveUrl: 'https://heliosblocks.netlify.app/',
+    type: 'feature',
+    icon: Blocks,
+  },
+
+  {
     title: 'SkyHelios',
     description:
       'Show a Windows PC or an Android device on a Sky Glass TV over AirPlay, and work the TV with HomeKit.',
@@ -789,6 +809,7 @@ const shotCounts: Record<string, number> = {
   'Helios: Medley': 5,
   'HELIOS:TIMELINES': 5,
   'Candy Chaos': 5,
+  'Helios Blocks': 5,
   'Helios REA (The Teardown Room)': 5,
   'Zany Arcade Company': 5,
   ZoomZac: 3,
@@ -834,6 +855,7 @@ const shotSlugs: Record<string, string> = {
   'Helios: Medley': 'helios-medley',
   'HELIOS:TIMELINES': 'helios-timelines',
   'Candy Chaos': 'candy-chaos',
+  'Helios Blocks': 'helios-blocks',
   'Helios REA (The Teardown Room)': 'helios-rea',
   'Zany Arcade Company': 'zany-arcade',
   ZoomZac: 'zoomzac',

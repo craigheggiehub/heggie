@@ -1,5 +1,6 @@
 import {
   AudioWaveform,
+  Blocks,
   Bot,
   BrainCircuit,
   Camera,
@@ -43,6 +44,7 @@ import {
 // Icons are picked by name, so an entry can be stored as plain JSON.
 export const PROJECT_ICONS = {
   AudioWaveform,
+  Blocks,
   Bot,
   BrainCircuit,
   Camera,

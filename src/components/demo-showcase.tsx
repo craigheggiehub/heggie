@@ -19,6 +19,7 @@ const DEMOS = [
   { title: 'Helios: Medley', slug: 'helios-medley' },
   { title: 'HELIOS:TIMELINES', slug: 'helios-timelines' },
   { title: 'Candy Chaos', slug: 'candy-chaos' },
+  { title: 'Helios Blocks', slug: 'helios-blocks' },
 ];
 
 function DemoCard({ project, slug }: { project: Project; slug: string }) {
