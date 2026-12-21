@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Info, Play } from 'lucide-react';
+import { ExternalLink, Info, Pause, Play } from 'lucide-react';
 import { iconByName } from '@/components/project-icons';
 import { Button } from '@/components/ui/button';
 import { projectSlug } from '@/lib/project-slug';
@@ -28,11 +28,14 @@ function DemoCard({ project, slug }: { project: Project; slug: string }) {
   const poster = `/demos/${slug}.jpg`;
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [userChoice, setUserChoice] = useState<'play' | 'pause' | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const cardRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  // A clip plays only while the pointer is on the card or after a press of Play.
+  const wantPlay = !reduceMotion && visible && (hovered ? userChoice !== 'pause' : userChoice === 'play');
 
   const ProjectIcon = project.icon || iconByName(project.iconName);
   const kind = project.kind || (project.type === 'tool' ? 'Tool' : 'Project');
@@ -59,98 +62,110 @@ function DemoCard({ project, slug }: { project: Project; slug: string }) {
     return () => observer.disconnect();
   }, []);
 
-  // Play the clip when it is visible and the pointer or focus is not on it.
+  // Play the clip only on hover or after a press of Play, and only while on screen.
   useEffect(() => {
     const video = videoRef.current;
     if (!video || videoFailed) return;
-    if (reduceMotion || paused || !visible) {
+    if (!wantPlay) {
       video.pause();
       return;
     }
     const play = video.play();
     if (play && typeof play.catch === 'function') play.catch(() => {});
-  }, [reduceMotion, paused, visible, videoFailed]);
+  }, [wantPlay, videoFailed]);
 
   // Fallback loop for the screenshots if a clip cannot load.
   useEffect(() => {
-    if (!videoFailed || reduceMotion || paused || !visible || shots.length < 2) return;
+    if (!videoFailed || !wantPlay || shots.length < 2) return;
     const step = Math.max(1600, 8000 / shots.length);
     const timer = window.setInterval(() => setIndex((i) => (i + 1) % shots.length), step);
     return () => window.clearInterval(timer);
-  }, [videoFailed, reduceMotion, paused, visible, shots.length]);
+  }, [videoFailed, wantPlay, shots.length]);
 
   return (
     <article
       ref={cardRef}
       className="group flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg md:w-[calc(50%_-_0.625rem)] lg:w-[calc(33.333%_-_0.8333rem)] xl:w-[calc(25%_-_0.9375rem)]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => {
+        setHovered(false);
+        if (userChoice === 'pause') setUserChoice(null);
+      }}
     >
-      <a
-        href={project.liveUrl || `#project=${encodeURIComponent(id)}`}
-        target={project.liveUrl ? '_blank' : undefined}
-        rel={project.liveUrl ? 'noopener noreferrer' : undefined}
-        aria-label={`Open ${project.title}, gameplay clip`}
-        className="relative block aspect-[16/10] w-full overflow-hidden border-b bg-muted"
-      >
-        {!videoFailed ? (
-          <video
-            ref={videoRef}
-            src={videoSrc}
-            poster={poster}
-            muted
-            loop
-            playsInline
-            autoPlay={!reduceMotion}
-            preload="metadata"
-            width={720}
-            height={450}
-            aria-label={`${project.title} gameplay clip`}
-            className="absolute inset-0 h-full w-full object-cover object-top"
-            onError={() => setVideoFailed(true)}
-          />
-        ) : (
-          <>
-            {shots.map((shot, i) => (
-              <img
-                key={shot}
-                src={shot}
-                alt={`${project.title}, view ${i + 1} of ${shots.length}`}
-                width={720}
-                height={450}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-top"
-                style={{
-                  opacity: i === index ? 1 : 0,
-                  transition: 'opacity 600ms ease',
-                }}
-              />
-            ))}
-            {shots.length > 1 ? (
-              <span
-                className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-background/80 px-2 py-1 shadow"
-                aria-hidden="true"
-              >
-                {shots.map((shot, i) => (
-                  <span
-                    key={shot}
-                    className={
-                      'h-1.5 rounded-full transition-all ' +
-                      (i === index ? 'w-4 bg-accent' : 'w-1.5 bg-muted-foreground/40')
-                    }
-                  />
-                ))}
-              </span>
-            ) : null}
-          </>
-        )}
-        <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-0.5 text-[11px] font-medium text-foreground shadow">
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b bg-muted">
+        <a
+          href={project.liveUrl || `#project=${encodeURIComponent(id)}`}
+          target={project.liveUrl ? '_blank' : undefined}
+          rel={project.liveUrl ? 'noopener noreferrer' : undefined}
+          aria-label={`Open ${project.title}`}
+          className="block h-full w-full"
+        >
+          {!videoFailed ? (
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              poster={poster}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              width={720}
+              height={450}
+              aria-label={`${project.title} gameplay clip`}
+              className="absolute inset-0 h-full w-full object-cover object-top"
+              onError={() => setVideoFailed(true)}
+            />
+          ) : (
+            <>
+              {shots.map((shot, i) => (
+                <img
+                  key={shot}
+                  src={shot}
+                  alt={`${project.title}, view ${i + 1} of ${shots.length}`}
+                  width={720}
+                  height={450}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                  style={{
+                    opacity: i === index ? 1 : 0,
+                    transition: 'opacity 600ms ease',
+                  }}
+                />
+              ))}
+              {shots.length > 1 ? (
+                <span
+                  className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-background/80 px-2 py-1 shadow"
+                  aria-hidden="true"
+                >
+                  {shots.map((shot, i) => (
+                    <span
+                      key={shot}
+                      className={
+                        'h-1.5 rounded-full transition-all ' +
+                        (i === index ? 'w-4 bg-accent' : 'w-1.5 bg-muted-foreground/40')
+                      }
+                    />
+                  ))}
+                </span>
+              ) : null}
+            </>
+          )}
+        </a>
+        <span className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-0.5 text-[11px] font-medium text-foreground shadow">
           <Play className="h-3 w-3" />
           {!videoFailed ? 'Gameplay' : reduceMotion ? 'Preview' : 'Loop'}
         </span>
-      </a>
+        {!videoFailed ? (
+          <button
+            type="button"
+            onClick={() => setUserChoice(wantPlay ? 'pause' : 'play')}
+            aria-label={wantPlay ? `Pause ${project.title} clip` : `Play ${project.title} clip`}
+            className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-background/90 text-foreground shadow ring-1 ring-border transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            {wantPlay ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          </button>
+        ) : null}
+      </div>
 
       <div className="flex flex-grow flex-col p-5">
         <div className="flex items-start gap-3">
@@ -210,8 +225,8 @@ export function DemoShowcase({ projects }: { projects: Project[] }) {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl">Game demos</h2>
           <p className="mt-3 text-muted-foreground">
-            Short silent clips of real play from the games on this page. Put the pointer on a card to
-            pause it. Select Open to play the game.
+            Short silent clips of real play from the games on this page. Hover over a card or press
+            Play to watch a clip. Select Open to play the game.
           </p>
         </div>
 
