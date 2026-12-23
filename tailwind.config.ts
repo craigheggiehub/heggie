@@ -12,6 +12,7 @@ export default {
   	extend: {
       fontFamily: {
         sans: ["Inter", ...fontFamily.sans], // Add Inter font
+        pixel: ['"Pixelify Sans"', ...fontFamily.mono], // 8-bit style for the Pixel Train view
       },
   		colors: {
   			background: 'hsl(var(--background))',

@@ -4,7 +4,7 @@ import { Header } from '@/components/header';
 import { HeroSection } from '@/components/hero-section';
 import { FeaturedProjects } from '@/components/featured-projects';
 import { DemoShowcase } from '@/components/demo-showcase';
-import { OfficeBlueprint } from '@/components/office-blueprint';
+import { HubViews } from '@/components/hub-views/hub-views';
 import { ProjectShelf } from '@/components/project-shelf';
 import { BioSection } from '@/components/bio-section';
 import { Footer } from '@/components/footer';
@@ -55,7 +55,7 @@ export default function Home() {
         <HeroSection projects={projects} />
         <FeaturedProjects projects={projects} />
         <DemoShowcase projects={projects} />
-        <OfficeBlueprint projects={projects} />
+        <HubViews projects={projects} />
         <ProjectShelf projects={projects} />
         <BioSection />
         <section className="border-t bg-muted/30 section-padding">

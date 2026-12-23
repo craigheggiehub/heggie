@@ -1,5 +1,5 @@
 /* Import Inter font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Pixelify+Sans:wght@400;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -358,4 +358,103 @@ a:focus-visible .blueprint-room .room-fill {
 .blueprint-detail:hover circle,
 .blueprint-detail:focus-visible circle {
   fill: rgba(90, 209, 255, 0.35);
+}
+
+/* ===== Hub views: five worlds, same projects ===== */
+
+/* Shared: view enter, tab buttons and twinkle */
+@keyframes hub-enter {
+  from { opacity: 0; transform: translateY(8px) scale(0.995); }
+  to { opacity: 1; transform: none; }
+}
+.view-enter { animation: hub-enter 280ms ease both; }
+
+.hub-tab { transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease; }
+.hub-tab:not([aria-selected='true']):hover { border-color: var(--c); transform: translateY(-2px); }
+.hub-tab[aria-selected='true']:hover { filter: brightness(1.05); }
+
+@keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+
+/* Pixel Train (8-bit) */
+@keyframes train-scroll { from { transform: translateX(-1360px); } to { transform: translateX(0); } }
+.train-scroll { animation: train-scroll 42s linear infinite; }
+@keyframes train-track-scroll { from { transform: translateX(-44px); } to { transform: translateX(0); } }
+.train-track-scroll { animation: train-track-scroll 0.5s linear infinite; }
+@keyframes train-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+.train-bob { animation: train-bob 0.9s steps(2) infinite; }
+@keyframes wheel-spin { to { transform: rotate(360deg); } }
+.train-wheel { animation: wheel-spin 0.8s steps(8) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes train-puff {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.85; }
+  100% { transform: translate(42px, -64px) scale(1.7); opacity: 0; }
+}
+.train-puff { animation: train-puff 2.4s linear infinite; }
+.train-puff-b { animation-delay: -0.8s; }
+.train-puff-c { animation-delay: -1.6s; }
+
+.pixel-tile { cursor: pointer; outline: none; }
+.pixel-tile .pixel-bg { fill: #101a40; stroke: #2c3a70; stroke-width: 3; transition: fill 120ms ease, stroke 120ms ease; }
+.pixel-tile .tile-hi { fill: var(--c); opacity: 0; transition: opacity 120ms ease; pointer-events: none; }
+.pixel-tile:hover .tile-hi, .pixel-tile:focus-visible .tile-hi, .pixel-tile.is-open .tile-hi { opacity: 0.22; }
+.pixel-tile:hover .pixel-bg, .pixel-tile:focus-visible .pixel-bg, .pixel-tile.is-open .pixel-bg { stroke: var(--c); fill: #16224f; }
+.pixel-tile:focus-visible .pixel-bg { stroke-width: 5; }
+.pixel-tile text { pointer-events: none; user-select: none; }
+
+/* Neon Street (futuristic) */
+.street-floor { cursor: pointer; outline: none; }
+.street-floor .floor-bg { fill: rgba(255, 255, 255, 0.025); stroke: rgba(255, 255, 255, 0.06); stroke-width: 1; transition: fill 140ms ease, stroke 140ms ease; }
+.street-floor .floor-hi { fill: var(--c); opacity: 0; transition: opacity 140ms ease; pointer-events: none; }
+.street-floor:hover .floor-hi, .street-floor:focus-visible .floor-hi, .street-floor.is-open .floor-hi { opacity: 0.2; }
+.street-floor:hover .floor-bg, .street-floor:focus-visible .floor-bg, .street-floor.is-open .floor-bg { stroke: var(--c); stroke-opacity: 0.9; stroke-width: 1.5; }
+.street-floor text { pointer-events: none; user-select: none; }
+@keyframes street-drive-r { from { transform: translateX(-80px); } to { transform: translateX(1580px); } }
+@keyframes street-drive-l { from { transform: translateX(1580px); } to { transform: translateX(-80px); } }
+.street-car-a { animation: street-drive-r 6.5s linear infinite; animation-delay: -1.5s; }
+.street-car-b { animation: street-drive-r 9s linear infinite; animation-delay: -5s; }
+.street-car-c { animation: street-drive-l 7.5s linear infinite; animation-delay: -2s; }
+@keyframes street-dash { to { stroke-dashoffset: -56; } }
+.street-dash { animation: street-dash 1.4s linear infinite; }
+@keyframes street-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+.street-blink { animation: street-blink 1.8s steps(2) infinite; }
+
+/* Orbital Station (space, hologram) */
+.orbit-pod { cursor: pointer; outline: none; }
+.orbit-pod .pod-bg { fill: rgba(255, 255, 255, 0.035); stroke: rgba(140, 170, 255, 0.24); stroke-width: 1; transition: fill 140ms ease, stroke 140ms ease; }
+.orbit-pod .pod-hi { fill: var(--c); opacity: 0; transition: opacity 140ms ease; pointer-events: none; }
+.orbit-pod:hover .pod-hi, .orbit-pod:focus-visible .pod-hi, .orbit-pod.is-open .pod-hi { opacity: 0.22; }
+.orbit-pod:hover .pod-bg, .orbit-pod:focus-visible .pod-bg, .orbit-pod.is-open .pod-bg { stroke: var(--c); stroke-opacity: 0.95; }
+.orbit-pod text { pointer-events: none; user-select: none; }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+.orbit-spin { animation: orbit-spin 40s linear infinite; transform-box: fill-box; transform-origin: center; }
+.orbit-spin-rev { animation: orbit-spin 70s linear infinite reverse; transform-box: fill-box; transform-origin: center; }
+.orbit-sat-orbit { animation: orbit-spin 26s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes orbit-tether { to { stroke-dashoffset: -26; } }
+.orbit-tether { animation: orbit-tether 1.6s linear infinite; }
+@keyframes orbit-comet {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  55% { opacity: 1; }
+  100% { transform: translate(640px, 300px); opacity: 0; }
+}
+.orbit-comet { animation: orbit-comet 11s linear infinite; }
+
+/* Modular Grid (modular tiles, theme aware) */
+@keyframes tile-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.modular-tile { border-color: hsl(var(--border)); transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; animation: tile-rise 380ms ease both; }
+.modular-tile:hover { border-color: var(--c); transform: translateY(-2px); box-shadow: 0 10px 22px -14px var(--c); background-color: color-mix(in srgb, var(--c) 10%, hsl(var(--card))); }
+.modular-tile:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.modular-tile.is-open { border-color: var(--c); background-color: color-mix(in srgb, var(--c) 16%, hsl(var(--card))); box-shadow: 0 0 0 1px var(--c); }
+
+@media (prefers-reduced-motion: reduce) {
+  .view-enter, .twinkle, .train-scroll, .train-track-scroll, .train-puff, .train-bob, .train-wheel,
+  .street-car-a, .street-car-b, .street-car-c, .street-dash, .street-blink,
+  .orbit-spin, .orbit-spin-rev, .orbit-sat-orbit, .orbit-tether, .orbit-comet, .modular-tile {
+    animation: none !important;
+  }
+  .hub-tab, .modular-tile { transition: none !important; }
 }
