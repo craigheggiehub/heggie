@@ -10,7 +10,7 @@ import {
 } from './data';
 
 // Travel sizes for the 8-bit train. One window is one project.
-const W = 1360;
+const W = 1440;
 const H = 700;
 const MARGIN = 32;
 const LOCO_W = 108;
@@ -64,6 +64,8 @@ function Scenery() {
         <rect x={982} y={516} width={276} height={24} />
         <rect x={1030} y={496} width={180} height={20} />
         <rect x={1072} y={478} width={96} height={18} />
+        {/* a low ridge joins the last hill to the next copy of the strip */}
+        <rect x={1290} y={552} width={150} height={64} />
       </g>
       {/* clouds */}
       <g fill="#323a7e">
@@ -189,7 +191,9 @@ function TrainTiles({
   );
 }
 
-export function PixelTrainView({ depts, openId, onSelect }: ViewProps) {
+export function PixelTrainView({ depts, openId, onSelect, compact }: ViewProps) {
+  if (compact) return <CompactTrain depts={depts} openId={openId} onSelect={onSelect} />;
+
   // The four carriages follow the department order; each has two rows of windows.
   const cars: Car[] = [];
   let cursor = MARGIN;
@@ -203,6 +207,7 @@ export function PixelTrainView({ depts, openId, onSelect }: ViewProps) {
   }
   const total = depts.reduce((count, dept) => count + dept.items.length, 0);
   const sleepers = Array.from({ length: 34 }, (_, i) => -44 + i * 44);
+  const signX = W / 2 - 242;
 
   return (
     <div className="overflow-x-auto rounded-xl border bg-[#0b1030] p-2 shadow-inner">
@@ -238,8 +243,8 @@ export function PixelTrainView({ depts, openId, onSelect }: ViewProps) {
         ))}
 
         {/* pixel moon */}
-        <circle cx={1192} cy={114} r={62} fill="#ffe9a8" opacity={0.06} />
-        <g transform="translate(1168 84)" aria-hidden="true">
+                  <circle cx={W - 168} cy={114} r={62} fill="#ffe9a8" opacity={0.06} />
+        <g transform={`translate(${W - 192} 84)`} aria-hidden="true">
           <rect x={12} y={0} width={32} height={8} fill="#ffe9a8" />
           <rect x={4} y={8} width={48} height={40} fill="#ffe9a8" />
           <rect x={12} y={48} width={32} height={8} fill="#ffe9a8" />
@@ -257,14 +262,14 @@ export function PixelTrainView({ depts, openId, onSelect }: ViewProps) {
 
         {/* hanging station sign */}
         <g aria-hidden="true">
-          <rect x={462} y={0} width={4} height={48} fill="#3a4a8c" />
-          <rect x={894} y={0} width={4} height={48} fill="#3a4a8c" />
-          <rect x={438} y={48} width={484} height={68} fill="#121a3f" stroke="#ffc857" strokeWidth={4} />
-          <rect x={448} y={58} width={464} height={48} fill="none" stroke="#3a4a8c" strokeWidth={2} />
-          <text x={680} y={82} textAnchor="middle" className="font-pixel" fontSize={24} fontWeight={700} fill="#ffc857" letterSpacing={2}>
+          <rect x={signX + 24} y={0} width={4} height={48} fill="#3a4a8c" />
+          <rect x={signX + 456} y={0} width={4} height={48} fill="#3a4a8c" />
+          <rect x={signX} y={48} width={484} height={68} fill="#121a3f" stroke="#ffc857" strokeWidth={4} />
+          <rect x={signX + 10} y={58} width={464} height={48} fill="none" stroke="#3a4a8c" strokeWidth={2} />
+          <text x={W / 2} y={82} textAnchor="middle" className="font-pixel" fontSize={24} fontWeight={700} fill="#ffc857" letterSpacing={2}>
             HEGGIEHUB EXPRESS
           </text>
-          <text x={680} y={100} textAnchor="middle" className="font-pixel" fontSize={12} fill="#cfe0ff" letterSpacing={2}>
+          <text x={W / 2} y={100} textAnchor="middle" className="font-pixel" fontSize={12} fill="#cfe0ff" letterSpacing={2}>
             {`4 LINES · ${total} STOPS · ONE HUB`}
           </text>
         </g>
@@ -372,6 +377,190 @@ export function PixelTrainView({ depts, openId, onSelect }: ViewProps) {
           })}
         </g>
       </svg>
+    </div>
+  );
+}
+
+// Phone layout: the same train, stacked as four carriages with two columns of windows each.
+const C_W = 240;
+const C_TILE_W = 104;
+const C_TILE_H = 74;
+const C_TILE_GAP = 8;
+const C_ROW_GAP = 8;
+const C_PAD = 12;
+const C_COLS = 2;
+const C_HEADER = 36;
+const C_GAP = 10;
+const BANNER_STARS: [number, number][] = [
+  [10, 14], [20, 44], [8, 66], [198, 62], [216, 74], [230, 56], [210, 82], [64, 6], [120, 8], [176, 6],
+];
+
+function CompactWheel({ cx, cy }: { cx: number; cy: number }) {
+  return (
+    <g transform={`translate(${cx} ${cy})`}>
+      <g className="train-wheel">
+        <circle r={7} fill="#2a335f" stroke="#aab4e8" strokeWidth={2} />
+        <rect x={-1.5} y={-5} width={3} height={10} fill="#aab4e8" />
+        <rect x={-5} y={-1.5} width={10} height={3} fill="#aab4e8" />
+      </g>
+    </g>
+  );
+}
+
+function CompactCar({
+  dept,
+  openId,
+  onSelect,
+}: {
+  dept: HubDept;
+  openId: string | null;
+  onSelect: (id: string | null) => void;
+}) {
+  const rows = Math.max(1, Math.ceil(dept.items.length / C_COLS));
+  const bodyBottom = C_HEADER + 6 + rows * C_TILE_H + (rows - 1) * C_ROW_GAP + C_GAP;
+  return (
+    <svg
+      viewBox={`0 0 ${C_W} ${bodyBottom + 16}`}
+      role="group"
+      aria-label={`${dept.label} carriage: ${dept.items.length} project windows.`}
+      className="block h-auto w-full"
+    >
+      <rect x={0} y={0} width={C_W} height={8} fill="#2f3d7e" />
+      <rect x={2} y={8} width={C_W - 4} height={bodyBottom - 8} fill="#1b2757" stroke="#44549c" strokeWidth={2} />
+      <rect x={2} y={8} width={C_W - 4} height={4} fill={dept.accent} opacity={0.9} />
+      <circle cx={16} cy={27} r={4.5} fill={dept.accent} />
+      <text
+        x={C_W / 2 + 7}
+        y={32}
+        textAnchor="middle"
+        className="font-pixel"
+        fontSize={13}
+        fontWeight={700}
+        fill={dept.accent}
+        letterSpacing={1}
+      >
+        {dept.label}
+      </text>
+      {dept.items.map((item, index) => {
+        const col = index % C_COLS;
+        const row = Math.floor(index / C_COLS);
+        const tx = C_PAD + col * (C_TILE_W + C_TILE_GAP);
+        const ty = C_HEADER + 6 + row * (C_TILE_H + C_ROW_GAP);
+        const isOpen = openId === item.id;
+        const lines = wrapLabel(item.label.toUpperCase(), 11, 2);
+        const toggle = () => onSelect(isOpen ? null : item.id);
+        const onKeyDown = (event: KeyboardEvent<SVGGElement>) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggle();
+          }
+        };
+        return (
+          <g
+            key={item.id}
+            className={isOpen ? 'pixel-tile is-open' : 'pixel-tile'}
+            style={cssVars({ '--c': dept.accent })}
+            role="button"
+            tabIndex={0}
+            data-hub-id={item.id}
+            aria-pressed={isOpen}
+            aria-label={`${isOpen ? 'Hide' : 'Show'} details for ${item.project.title}`}
+            onClick={toggle}
+            onKeyDown={onKeyDown}
+          >
+            <title>{`${item.project.title} — ${item.project.tagline || item.project.coverNote || item.project.description}. Select the window for the note.`}</title>
+            <rect x={tx} y={ty} width={C_TILE_W} height={C_TILE_H} className="pixel-bg" />
+            <rect x={tx} y={ty} width={C_TILE_W} height={5} fill={dept.accent} />
+            <rect x={tx} y={ty} width={C_TILE_W} height={C_TILE_H} className="tile-hi" />
+            <rect x={tx + 8} y={ty + 12} width={12} height={3} fill="#ffffff" opacity={0.22} />
+            <rect x={tx + 8} y={ty + 17} width={6} height={2} fill="#ffffff" opacity={0.14} />
+            {lines.map((line, lineIndex) => (
+              <text
+                key={lineIndex}
+                x={tx + C_TILE_W / 2}
+                y={ty + C_TILE_H / 2 + 5 + (lineIndex - (lines.length - 1) / 2) * 15}
+                textAnchor="middle"
+                className="font-pixel"
+                fontSize={11}
+                fontWeight={600}
+                fill="#f4f7ff"
+                letterSpacing={0.3}
+              >
+                {line}
+              </text>
+            ))}
+          </g>
+        );
+      })}
+      <rect x={6} y={bodyBottom - 10} width={C_W - 12} height={10} fill="#121a3f" />
+      <CompactWheel cx={C_W / 2 - 52} cy={bodyBottom - 3} />
+      <CompactWheel cx={C_W / 2 + 52} cy={bodyBottom - 3} />
+    </svg>
+  );
+}
+
+function CompactTrain({ depts, openId, onSelect }: ViewProps) {
+  const total = depts.reduce((count, dept) => count + dept.items.length, 0);
+  return (
+    <div
+      className="mx-auto w-full max-w-md overflow-hidden rounded-xl border p-2 shadow-inner"
+      style={{ background: 'linear-gradient(180deg, #0b1030 0%, #1e2458 55%, #3c2f73 100%)' }}
+    >
+      <svg viewBox={`0 0 ${C_W} 86`} aria-hidden="true" className="block h-auto w-full">
+        {BANNER_STARS.map(([x, y], index) => (
+          <rect
+            key={index}
+            x={x}
+            y={y}
+            width={index % 2 ? 3 : 2.4}
+            height={index % 2 ? 3 : 2.4}
+            fill={index % 3 ? '#8fa0e8' : '#ffffff'}
+            opacity={index % 3 ? 0.7 : 0.95}
+          />
+        ))}
+        {/* pixel moon */}
+        <g transform="translate(194 8)">
+          <rect x={10} y={0} width={26} height={6} fill="#ffe9a8" />
+          <rect x={4} y={6} width={38} height={28} fill="#ffe9a8" />
+          <rect x={10} y={34} width={26} height={6} fill="#ffe9a8" />
+          <rect x={14} y={12} width={8} height={8} fill="#ecd28a" />
+          <rect x={26} y={22} width={6} height={6} fill="#ecd28a" />
+        </g>
+        {/* hanging station sign */}
+        <rect x={46} y={0} width={3} height={22} fill="#3a4a8c" />
+        <rect x={167} y={0} width={3} height={22} fill="#3a4a8c" />
+        <rect x={28} y={22} width={160} height={48} fill="#121a3f" stroke="#ffc857" strokeWidth={3} />
+        <rect x={35} y={29} width={146} height={34} fill="none" stroke="#3a4a8c" strokeWidth={1.5} />
+        <text
+          x={108}
+          y={46}
+          textAnchor="middle"
+          className="font-pixel"
+          fontSize={12.5}
+          fontWeight={700}
+          fill="#ffc857"
+          letterSpacing={1}
+        >
+          HEGGIEHUB EXPRESS
+        </text>
+        <text
+          x={108}
+          y={59}
+          textAnchor="middle"
+          className="font-pixel"
+          fontSize={7.5}
+          fill="#cfe0ff"
+          letterSpacing={0.8}
+        >
+          {`4 LINES · ${total} STOPS · ONE HUB`}
+        </text>
+      </svg>
+      {depts.map((dept, index) => (
+        <div key={dept.id}>
+          {index > 0 ? <span aria-hidden="true" className="mx-auto block h-3.5 w-1.5 bg-[#8f9be0]" /> : null}
+          <CompactCar dept={dept} openId={openId} onSelect={onSelect} />
+        </div>
+      ))}
     </div>
   );
 }

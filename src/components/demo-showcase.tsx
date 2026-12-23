@@ -5,22 +5,8 @@ import { ExternalLink, Info, Pause, Play } from 'lucide-react';
 import { iconByName } from '@/components/project-icons';
 import { Button } from '@/components/ui/button';
 import { projectSlug } from '@/lib/project-slug';
+import { DEMO_CLIPS } from '@/lib/demo-clips';
 import type { Project } from '@/types/project';
-
-// Games, each with a short silent clip of real play.
-const DEMOS = [
-  { title: 'Down, Down, Down', slug: 'down-down-down' },
-  { title: 'Guardians of Arcana', slug: 'guardians-of-arcana' },
-  { title: 'Helios Elements', slug: 'helios-elements' },
-  { title: 'Helix Space', slug: 'helix-space' },
-  { title: 'ZoomZac', slug: 'zoomzac' },
-  { title: 'HEGGIE:Space Game', slug: 'space-game' },
-  { title: 'Abyss', slug: 'abyss' },
-  { title: 'Helios: Medley', slug: 'helios-medley' },
-  { title: 'HELIOS:TIMELINES', slug: 'helios-timelines' },
-  { title: 'Candy Chaos', slug: 'candy-chaos' },
-  { title: 'Helios Blocks', slug: 'helios-blocks' },
-];
 
 function DemoCard({
   project,
@@ -245,7 +231,7 @@ function DemoCard({
 // Games in short silent clips of real play.
 export function DemoShowcase({ projects }: { projects: Project[] }) {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
-  const demos = DEMOS.map(({ title, slug }) => {
+  const demos = DEMO_CLIPS.map(({ title, slug }) => {
     const project = projects.find((item) => item.title === title);
     return project ? { project, slug } : null;
   }).filter((demo): demo is { project: Project; slug: string } => demo !== null);

@@ -57,6 +57,7 @@ export function ModularGridView({ depts, openId, onSelect }: ViewProps) {
                     type="button"
                     className={open ? 'modular-tile is-open group relative flex w-full flex-col items-start gap-1 rounded-xl border bg-background/70 p-2.5 text-left' : 'modular-tile group relative flex w-full flex-col items-start gap-1 rounded-xl border bg-background/70 p-2.5 text-left'}
                     style={cssVars({ '--c': dept.accent, animationDelay: `${Math.min(index * 18, 220)}ms` })}
+                    data-hub-id={item.id}
                     aria-pressed={open}
                     aria-label={`${open ? 'Hide' : 'Show'} details for ${item.project.title}`}
                     onClick={() => onSelect(open ? null : item.id)}

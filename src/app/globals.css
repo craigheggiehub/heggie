@@ -450,8 +450,15 @@ a:focus-visible .blueprint-room .room-fill {
 .modular-tile:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 .modular-tile.is-open { border-color: var(--c); background-color: color-mix(in srgb, var(--c) 16%, hsl(var(--card))); box-shadow: 0 0 0 1px var(--c); }
 
+/* Phone sheet: the hub note rises from the bottom edge */
+@keyframes hub-sheet-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+.hub-sheet[data-state='open'] { animation: hub-sheet-in 220ms ease both; }
+
 @media (prefers-reduced-motion: reduce) {
-  .view-enter, .twinkle, .train-scroll, .train-track-scroll, .train-puff, .train-bob, .train-wheel,
+  .view-enter, .hub-sheet, .twinkle, .train-scroll, .train-track-scroll, .train-puff, .train-bob, .train-wheel,
   .street-car-a, .street-car-b, .street-car-c, .street-dash, .street-blink,
   .orbit-spin, .orbit-spin-rev, .orbit-sat-orbit, .orbit-tether, .orbit-comet, .modular-tile {
     animation: none !important;

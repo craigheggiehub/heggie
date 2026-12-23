@@ -41,6 +41,7 @@ import {
   History,
   Candy,
   Blocks,
+  Dices,
 } from 'lucide-react';
 
 // Screenshot paths for a site, e.g. shots('zoomzac', 3) gives /shots/zoomzac/01.jpg .. 03.jpg
@@ -557,6 +558,24 @@ export const allTheProjects: Project[] = [
   },
 
   {
+    title: 'Game Night',
+    description:
+      'Run a party quiz night from a phone: 14 party games, a big TV screen, player phones and live scores.',
+    tagline: 'One phone. One screen. Endless fun.',
+    moreInfo:
+      'Game Night turns a phone and a TV into a living-room gameshow. The host phone runs the night: pick a format (Team Night, Individual Competition, Cooperative Games, Quick Party Games or Mixed Game Night), choose a game, reveal answers and award points.\nThere are 14 party games, including Quiz, charades, Blankety Blank, 5 Second Challenge and Final Showdown. Hidden answers and secret prompts stay on the host phone only, and the TV display only gets public information, so nobody sees an answer early. Players join on their own phone by scanning the QR code on the TV or typing the session code, then pick a team.\nYou can play host-only and read questions aloud, or cast the TV-safe screen. Every point goes into the score history and the last change can be undone. There are no accounts, no email and no download.',
+    imageUrl: '/shots/game-night/01.jpg',
+    imageHint: 'party gameshow quiz night',
+    tags: ['Party', 'Quiz', 'Gameshow', 'Multiplayer', 'Browser'],
+    kind: 'Web App',
+    room: 'Quiz Lounge',
+    year: 2026,
+    liveUrl: 'https://homefun.netlify.app/',
+    type: 'feature',
+    icon: Dices,
+  },
+
+  {
     title: 'SkyHelios',
     description:
       'Show a Windows PC or an Android device on a Sky Glass TV over AirPlay, and work the TV with HomeKit.',
@@ -810,6 +829,7 @@ const shotCounts: Record<string, number> = {
   'HELIOS:TIMELINES': 5,
   'Candy Chaos': 5,
   'Helios Blocks': 5,
+  'Game Night': 5,
   'Helios REA (The Teardown Room)': 5,
   'Zany Arcade Company': 5,
   ZoomZac: 3,
@@ -856,6 +876,7 @@ const shotSlugs: Record<string, string> = {
   'HELIOS:TIMELINES': 'helios-timelines',
   'Candy Chaos': 'candy-chaos',
   'Helios Blocks': 'helios-blocks',
+  'Game Night': 'game-night',
   'Helios REA (The Teardown Room)': 'helios-rea',
   'Zany Arcade Company': 'zany-arcade',
   ZoomZac: 'zoomzac',

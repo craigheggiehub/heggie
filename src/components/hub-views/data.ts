@@ -25,6 +25,7 @@ export type ViewProps = {
   depts: HubDept[];
   openId: string | null;
   onSelect: (id: string | null) => void;
+  compact?: boolean; // Phone layout, on views that have one
 };
 
 export const projectName = (title: string) => title.split(' (')[0];
@@ -95,6 +96,7 @@ export const DEPT_SOURCE: { id: string; label: string; accent: string; titles: s
       'Helios: Medley',
       'HELIOS:TIMELINES',
       'Candy Chaos',
+      'Game Night',
     ],
   },
   {
