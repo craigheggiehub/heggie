@@ -12,6 +12,7 @@ export const DEMO_CLIPS: { title: string; slug: string }[] = [
   { title: 'HELIOS:TIMELINES', slug: 'helios-timelines' },
   { title: 'Candy Chaos', slug: 'candy-chaos' },
   { title: 'Helios Blocks', slug: 'helios-blocks' },
+  { title: 'Game Night', slug: 'game-night' },
 ];
 
 const CLIP_BY_TITLE = new Map(DEMO_CLIPS.map((clip) => [clip.title, clip.slug]));
