@@ -402,7 +402,7 @@ export const allTheProjects: Project[] = [
     kind: 'Studio',
     room: 'Arcade',
     year: 2026,
-    repoUrl: 'https://github.com/Hudmebac/zanyarcadecompany',
+    repoUrl: 'https://github.com/craigheggiehub/zacarcade',
     liveUrl: 'https://zacarcade.netlify.app/',
     type: 'feature',
     icon: Gamepad2,
