@@ -551,7 +551,7 @@ export const allTheProjects: Project[] = [
     kind: 'Game',
     room: 'Demolition Yard',
     year: 2026,
-    repoUrl: 'https://github.com/Hudmebac/wrechingball',
+    repoUrl: 'https://github.com/craigheggiehub/wreckingball',
     liveUrl: 'https://heliosblocks.netlify.app/',
     type: 'feature',
     icon: Blocks,
